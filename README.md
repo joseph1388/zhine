@@ -3,6 +3,13 @@
 **Personal Intelligence Companion · 个人智慧伙伴**  
 *Beyond understanding. · 不止于懂你。*
 
+**[下载 Zhiné 0.14.1 独立分享版 · Download for Windows](https://github.com/joseph1388/zhine/raw/refs/heads/main/releases/v0.14.1/Zhin%C3%A9_0.14.1_%E7%8B%AC%E7%AB%8B%E5%88%86%E4%BA%AB%E7%89%88.zip)** · [SHA-256](releases/v0.14.1/SHA256SUMS.txt)  
+Windows · Python 3.13 · ZIP · 236,035 bytes · [使用说明](#开始使用) · [Quick start](#quick-start)
+
+```text
+59ad5fe4075b41416c7fb4eada1312e71262cd8821f8f191cc819573edbb41c1
+```
+
 [English](#english) · [简体中文](#中文) · [Try the example](#the-garden-test) · [动手试一试](#园艺实验)
 
 ## English
@@ -11,7 +18,15 @@ What should an AI companion remember when you change your mind?
 
 Zhiné explores how to carry useful decisions, evidence and working habits from one task to the next while keeping you in control. You should be able to see why a preference was used, correct it for one project, and withdraw it without bringing an older instruction back to life.
 
-**Public preview** · This page contains the design and a worked example. There is no public runtime, installer or model to download yet. No open-source license has been selected for this preview.
+### Quick start
+
+This Windows edition includes local project records, versioned memory, offline interactive examples and three optional skills. The bundled guide and commands are in Chinese. Chat requires a compatible host and a model. No model weights, account or cloud service are included. **This release carries no open-source license.**
+
+1. Download the ZIP above. In PowerShell, run `Get-FileHash -Algorithm SHA256 -LiteralPath '.\Zhiné_0.14.1_独立分享版.zip'` and compare the full result with the digest above. Stop if they differ.
+2. Extract to a new, empty local folder. From that folder run `python -I -B -X utf8 install.py --check`. Continue only if verification succeeds.
+3. Read `发行手册.md` in the extracted folder. Portable use needs no skill installation. It can read your existing local configuration. Use an isolated Windows account and fictional data for a first test. Review generated pages before sharing them.
+
+The garden test below is a manual design exercise. It is not a built-in command.
 
 ### The garden test
 
@@ -54,7 +69,7 @@ The design keeps project records local by default. A confirmed preference carrie
 
 ### What comes next
 
-1. **Local demo** — reproduce the garden test across sessions using synthetic records, inspect the data location and verify cleanup.
+1. **Garden demo** — reproduce the garden test across sessions using synthetic records, inspect the data location and verify cleanup.
 2. **Research workspace** — retrieve evidence from selected files, test export and recovery, and evaluate optional local model support.
 3. **Portability** — check that a move between environments preserves corrections and withdrawals.
 
@@ -68,7 +83,24 @@ These are development goals. Cross-device recovery and long-term improvements in
 
 Zhiné 希望让你在下一次工作中找回有用的判断、依据和方法。你可以查明一条偏好为何生效，只在某个项目里修改它，也可以撤回它。撤回之后，更早的旧要求也应保持停用。
 
-**当前公开内容**为架构设计与可手工验证的案例。仓库暂未提供可下载的运行程序、安装包或模型，也未选定本次预览的开源许可证。
+### 开始使用
+
+**0.14.1 独立分享版**提供本地项目续办、记忆版本管理、离线交互示例和三个可选技能。适用环境为 Windows 和 Python 3.13。对话需要支持技能的宿主和可用模型。包内不含模型权重、账号或云服务。**本次公开不授予开源许可。**
+
+1. 下载页首的 ZIP。在下载目录用 PowerShell 执行第一条命令，逐字符核对页首的 SHA-256。若不一致，请停止。
+2. 解压至全新的本地空目录。进入解压目录后执行第二条命令，看到“Zhiné 0.14.1 发行内容核验通过”再继续。
+
+```powershell
+Get-FileHash -Algorithm SHA256 -LiteralPath '.\Zhiné_0.14.1_独立分享版.zip'
+```
+
+```powershell
+python -I -B -X utf8 install.py --check
+```
+
+打开包内的 `发行手册.md`，按需选择便携使用、首次安装或升级。便携模式无需安装技能，仍可能读取当前用户已有的本地配置。首次试用建议使用独立的 Windows 账号和虚构数据。试算页可在本地保存输入，分享生成的网页前请先检查内容。
+
+下方园艺实验供手工推演，未做成内置命令。
 
 ### 园艺实验
 
@@ -110,7 +142,7 @@ Zhiné 采用**统筹、执行与评审（Director–Actor–Critic，DAC）**�
 
 ### 后续计划
 
-1. **本地演示**　用合成资料跨会话复现园艺实验，查看数据位置，核验清理结果。
+1. **园艺演示**　用合成资料跨会话复现园艺实验，查看数据位置，核验清理结果。
 2. **研究工作区**　从指定文件查找证据，测试导出与恢复，评估接入可选本地模型的效果。
 3. **数据迁移**　验证换环境后能否保留纠正和撤回的结果。
 
