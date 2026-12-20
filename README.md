@@ -17,13 +17,24 @@ Windows · Python 3.13 · ZIP · 236,035 bytes · [使用说明](#开始使用) 
 59ad5fe4075b41416c7fb4eada1312e71262cd8821f8f191cc819573edbb41c1
 ```
 
-[English](#english) · [简体中文](#中文) · [Try the example](#the-garden-test) · [动手试一试](#园艺实验)
+[English](#english) · [简体中文](#中文) · [Version status](#version-status) · [版本进展](#版本进展) · [Try the example](#the-garden-test) · [动手试一试](#园艺实验)
 
 ## English
 
 What should an AI companion remember when you change your mind?
 
 Zhiné explores how to carry useful decisions, evidence and working habits from one task to the next while keeping you in control. You should be able to see why a preference was used, correct it for one project, and withdraw it without bringing an older instruction back to life.
+
+### Version status
+
+Updated 21 December 2026. **[Windows v0.14.1](https://github.com/joseph1388/zhine/releases/tag/v0.14.1) remains the latest public download.** The ZIP and checksum are unchanged.
+
+| Edition | What changed |
+| --- | --- |
+| Zhiné 0.14.2 candidate, revision 5 | A trial of new analysis methods on the 0.14.1 core. The trial asks which missing fact could reverse a decision, where the threshold lies, and which earlier recommendations need revisiting when evidence changes. |
+| Zhiné for ChatGPT 1.2.1 | The private plugin carries the same trial methods. It builds on 1.2.0, which added guidance for tracing claims back to their sources and identifying reports that repeat the same evidence. |
+
+The Windows ZIP includes neither the trial methods nor the private plugin. The [decision exercise](#when-would-the-decision-change) below works on paper.
 
 ### Quick start
 
@@ -62,6 +73,19 @@ Keep the facts fixed. Try each instruction in order.
 
 **Now change the evidence.** Suppose the South log confirms 11 survivors on day 30. South's rate is now 11 ÷ 12 ≈ 91.7%, higher than North's 80%. A new fact should change the conclusion. A formatting preference should never change the arithmetic.
 
+### When would the decision change?
+
+Suppose one bed can receive a follow-up inspection. The rule is to inspect the bed with the **lower** survival rate. If the rates tie, inspect North. South's log is still incomplete. What is the smallest count that would send the inspector to North?
+
+| Confirmed South survivors | South survival rate | Inspect |
+| --- | --- | --- |
+| 9 of 12 | 75% | South |
+| 10 of 12 | 83.3% | North |
+
+North is at 80%. South would need 12 × 0.80 = 9.6 survivors to tie, so **10 is the first whole count that changes the decision**. If the log already confirms at least 10, the exact count can wait. If it could be 9 or 10, check the original day-30 tally before assigning the inspection.
+
+Now suppose the earlier report of 11 included two duplicate entries. The corrected count is 9. Update both the comparison and the inspection plan. If someone already received the old plan, check whether they acted on it before reassigning the visit.
+
 ### How the work is checked
 
 Zhiné uses three responsibilities called **Director–Actor–Critic (DAC)**. The Director defines the question, scope and success criteria. The Actor does the work and records the evidence. The Critic checks the original inputs and looks for a reason the answer could be wrong. For the garden, the crucial check is whether both survivor counts are known.
@@ -89,6 +113,17 @@ These are development goals. Cross-device recovery and long-term improvements in
 如果你改变了主意，个人智慧伙伴应该记住什么？
 
 Zhiné 希望让你在下一次工作中找回有用的判断、依据和方法。你可以查明一条偏好为何生效，只在某个项目里修改它，也可以撤回它。撤回之后，更早的旧要求也应保持停用。
+
+### 版本进展
+
+2026 年 12 月 21 日更新。**当前公开下载仍为 [Windows 独立分享版 v0.14.1](https://github.com/joseph1388/zhine/releases/tag/v0.14.1)**，压缩包和校验值均未改变。
+
+| 版本 | 主要变化 |
+| --- | --- |
+| Zhiné 0.14.2 候选版第 5 稿 | 在 0.14.1 核心上试用新的分析方法。重点查清哪条缺失的证据可能推翻当前选择、达到什么条件才该改选，以及新证据会影响哪些旧建议。 |
+| Zhiné for ChatGPT 1.2.1 | 个人私有插件已同步试用上述方法，沿用 1.2.0 引入的证据追查方法，追溯原始来源，识别多份材料引用同一证据的情况。 |
+
+Windows 下载包不含上述试用方法或私有插件。下方的[决策练习](#什么条件会改变决定)可以直接用纸笔完成。
 
 ### 开始使用
 
@@ -134,6 +169,19 @@ python -I -B -X utf8 install.py --check
 | “撤回这条偏好。” | 恢复默认的另起一行。两个版本都不再生效，历史记录可能仍会保留。 |
 
 **再补一条证据。** 假设南圃日志确认第 30 天有 11 株成活，成活率就是 11 ÷ 12 ≈ 91.7%，高于北圃的 80%。新证据改变了结论。调整出处的位置，计算结果应该始终相同。
+
+### 什么条件会改变决定
+
+假设只有一次复查机会，约定先去成活率**较低**的一圃，若打平则去北圃。回到南圃记录还不完整的时候，至少要确认南圃成活多少株，才能决定去北圃？
+
+| 南圃确认成活数 | 南圃成活率 | 复查地点 |
+| --- | --- | --- |
+| 12 株中成活 9 株 | 75% | 南圃 |
+| 12 株中成活 10 株 | 83.3% | 北圃 |
+
+北圃成活率为 80%。南圃与它打平需要 12 × 80% = 9.6 株，按整株计算，**10 株就是改选的临界点**。只要已确认至少成活 10 株，就能先决定去北圃。若可能是 9 株或 10 株，则应先查第 30 天的原始点数记录。
+
+现在假设此前报告的 11 株中有 2 株被重复计数。更正后为 9 株，成活率排名和复查地点都应更新。若旧安排已经发出，先核实对方是否已执行，再决定如何调整。
 
 ### 怎样检查结果
 
