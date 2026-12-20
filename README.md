@@ -1,4 +1,4 @@
-# Zhiné
+# <img src="assets/zhine-logo.png" alt="Zhiné" width="280">
 
 **Personal Intelligence Companion · 个人智慧伙伴**  
 *Beyond understanding. · 不止于懂你。*
