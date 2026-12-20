@@ -1,7 +1,14 @@
-# <img src="assets/zhine-logo.png" alt="Zhiné" width="280">
+<h1 align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="assets/zhine-logo-dark.png">
+    <img src="assets/zhine-logo.png" alt="Zhiné" width="360">
+  </picture>
+</h1>
 
-**Personal Intelligence Companion · 个人智慧伙伴**  
-*Beyond understanding. · 不止于懂你。*
+<p align="center">
+  <strong>Personal Intelligence Companion · 个人智慧伙伴</strong><br>
+  <em>Beyond understanding. · 不止于懂你。</em>
+</p>
 
 **[下载 Zhiné 0.14.1 独立分享版 · Download for Windows](https://github.com/joseph1388/zhine/raw/refs/heads/main/releases/v0.14.1/Zhin%C3%A9_0.14.1_%E7%8B%AC%E7%AB%8B%E5%88%86%E4%BA%AB%E7%89%88.zip)** · [SHA-256](releases/v0.14.1/SHA256SUMS.txt)  
 Windows · Python 3.13 · ZIP · 236,035 bytes · [使用说明](#开始使用) · [Quick start](#quick-start)
