@@ -10,11 +10,11 @@
   <em>Beyond understanding. · 不止于懂你。</em>
 </p>
 
-**[下载 Zhiné 0.14.1 独立分享版 · Download for Windows](https://github.com/joseph1388/zhine/raw/refs/heads/main/releases/v0.14.1/Zhin%C3%A9_0.14.1_%E7%8B%AC%E7%AB%8B%E5%88%86%E4%BA%AB%E7%89%88.zip)** · [SHA-256](releases/v0.14.1/SHA256SUMS.txt)  
-Windows · Python 3.13 · ZIP · 236,035 bytes · [使用说明](#开始使用) · [Quick start](#quick-start)
+**[下载 Zhiné 0.23.0 独立分享版 · Download for Windows](https://github.com/joseph1388/zhine/releases/tag/v0.23.0)** · [SHA-256](https://github.com/joseph1388/zhine/releases/download/v0.23.0/SHA256SUMS.txt)  
+Windows · Python 3.13 · ZIP · 271,895 bytes · [使用说明](#开始使用) · [Quick start](#quick-start)
 
 ```text
-59ad5fe4075b41416c7fb4eada1312e71262cd8821f8f191cc819573edbb41c1
+58357464d29c3d8fd9bdc010b1e428732324424bab47e4e4521cc1b2fd04e648
 ```
 
 [English](#english) · [简体中文](#中文) · [Version status](#version-status) · [版本进展](#版本进展) · [Try the example](#the-garden-test) · [动手试一试](#园艺实验)
@@ -27,22 +27,15 @@ Zhiné explores how to carry useful decisions, evidence and working habits from 
 
 ### Version status
 
-Updated 21 December 2026. **[Windows v0.14.1](https://github.com/joseph1388/zhine/releases/tag/v0.14.1) remains the latest public download.** The ZIP and checksum are unchanged.
-
-| Edition | What changed |
-| --- | --- |
-| Zhiné 0.14.2 candidate, revision 5 | A trial of new analysis methods on the 0.14.1 core. The trial asks which missing fact could reverse a decision, where the threshold lies, and which earlier recommendations need revisiting when evidence changes. |
-| Zhiné for ChatGPT 1.2.1 | The private plugin carries the same trial methods. It builds on 1.2.0, which added guidance for tracing claims back to their sources and identifying reports that repeat the same evidence. |
-
-The Windows ZIP includes neither the trial methods nor the private plugin. The [decision exercise](#when-would-the-decision-change) below works on paper.
+Updated 28 December 2026. **[Windows v0.23.0](https://github.com/joseph1388/zhine/releases/tag/v0.23.0) is the latest public distribution.** It adds a planning command for approved, de-identified snapshots and updated working methods. The local task executor, private plugin, accounts, personal records and background authorizations are not included. The earlier [v0.14.1 release](https://github.com/joseph1388/zhine/releases/tag/v0.14.1) remains available.
 
 ### Quick start
 
 This Windows edition includes local project records, versioned memory, offline interactive examples and three optional skills. The bundled guide and commands are in Chinese. Chat requires a compatible host and a model. No model weights, account or cloud service are included. **This release carries no open-source license.**
 
-1. Download the ZIP above. In PowerShell, run `Get-FileHash -Algorithm SHA256 -LiteralPath '.\Zhiné_0.14.1_独立分享版.zip'` and compare the full result with the digest above. Stop if they differ.
+1. Download `Zhine-0.23.0-Windows.zip` and compare `Get-FileHash -Algorithm SHA256 -LiteralPath '.\Zhine-0.23.0-Windows.zip'` with the digest above. Stop if they differ.
 2. Extract to a new, empty local folder. From that folder run `python -I -B -X utf8 install.py --check`. Continue only if verification succeeds.
-3. Read `发行手册.md` in the extracted folder. Portable use needs no skill installation. It can read your existing local configuration. Use an isolated Windows account and fictional data for a first test. Review generated pages before sharing them.
+3. Read `发行手册.md` in the extracted folder. Its examples use the original Chinese ZIP name; rename the downloaded ZIP if following those examples. Portable mode may read your current user's existing local configuration. Use an isolated Windows account and fictional data for a first test. Review generated pages before sharing them. The supported upgrade path is an unmodified 0.22.0 installation; otherwise use portable mode first.
 
 The garden test below is a manual design exercise. It is not a built-in command.
 
@@ -116,31 +109,24 @@ Zhiné 希望让你在下一次工作中找回有用的判断、依据和方法�
 
 ### 版本进展
 
-2026 年 12 月 21 日更新。**当前公开下载仍为 [Windows 独立分享版 v0.14.1](https://github.com/joseph1388/zhine/releases/tag/v0.14.1)**，压缩包和校验值均未改变。
-
-| 版本 | 主要变化 |
-| --- | --- |
-| Zhiné 0.14.2 候选版第 5 稿 | 在 0.14.1 核心上试用新的分析方法。重点查清哪条缺失的证据可能推翻当前选择、达到什么条件才该改选，以及新证据会影响哪些旧建议。 |
-| Zhiné for ChatGPT 1.2.1 | 个人私有插件已同步试用上述方法，沿用 1.2.0 引入的证据追查方法，追溯原始来源，识别多份材料引用同一证据的情况。 |
-
-Windows 下载包不含上述试用方法或私有插件。下方的[决策练习](#什么条件会改变决定)可以直接用纸笔完成。
+2026 年 12 月 28 日更新。当前公开下载为 **[Windows 0.23.0 独立分享版](https://github.com/joseph1388/zhine/releases/tag/v0.23.0)**。新版包含更新后的工作方法和连续计划计算，输入须为已核实、已脱敏的快照。包内不含本机执行器、个人私有插件、账号、个人记录或后台授权。[0.14.1 历史 Release](https://github.com/joseph1388/zhine/releases/tag/v0.14.1) 保留。
 
 ### 开始使用
 
-**0.14.1 独立分享版**提供本地项目续办、记忆版本管理、离线交互示例和三个可选技能。适用环境为 Windows 和 Python 3.13。对话需要支持技能的宿主和可用模型。包内不含模型权重、账号或云服务。**本次公开不授予开源许可。**
+**0.23.0 独立分享版**提供本地项目续办、记忆版本管理、离线交互示例和三个可选技能。适用环境为 Windows 和 Python 3.13。对话需要支持技能的宿主和可用模型。包内不含模型权重、账号或云服务。**本次公开不授予开源许可。**
 
-1. 下载页首的 ZIP。在下载目录用 PowerShell 执行第一条命令，逐字符核对页首的 SHA-256。若不一致，请停止。
-2. 解压至全新的本地空目录。进入解压目录后执行第二条命令，看到“Zhiné 0.14.1 发行内容核验通过”再继续。
+1. 下载 `Zhine-0.23.0-Windows.zip`，用下方第一条命令与页首摘要逐字符核对；若不一致，请停止。
+2. 解压至全新的本地空目录，执行第二条命令，确认“Zhiné 0.23.0 发行内容核验通过”。
 
 ```powershell
-Get-FileHash -Algorithm SHA256 -LiteralPath '.\Zhiné_0.14.1_独立分享版.zip'
+Get-FileHash -Algorithm SHA256 -LiteralPath '.\Zhine-0.23.0-Windows.zip'
 ```
 
 ```powershell
 python -I -B -X utf8 install.py --check
 ```
 
-打开包内的 `发行手册.md`，按需选择便携使用、首次安装或升级。便携模式无需安装技能，仍可能读取当前用户已有的本地配置。首次试用建议使用独立的 Windows 账号和虚构数据。试算页可在本地保存输入，分享生成的网页前请先检查内容。
+打开包内的 `发行手册.md`，按需选择便携使用、首次安装或升级。手册使用中文原文件名举例，照其命令操作前可将下载的 ZIP 重命名为 `Zhiné_0.23.0_独立分享版.zip`。升级仅支持未修改的 0.22.0 安装，其他情况先用便携模式。便携模式无需安装技能，仍可能读取当前用户已有的本地配置。首次试用建议使用独立的 Windows 账号和虚构数据。试算页可在本地保存输入，分享生成的网页前请先检查内容。
 
 下方园艺实验供手工推演，未做成内置命令。
 
